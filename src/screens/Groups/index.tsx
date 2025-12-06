@@ -1,9 +1,9 @@
-import { Text, View } from "react-native";
+import { Container, Title } from "./style";
 
 export function Groups() {
   return(
-    <View>
-      <Text>Bruna eu te amo aaaaa minha gata lindaaaa</Text>
-      </View>
+    <Container>
+      <Title>Bruna eu te amo aaaaa minha gata lindaaaa</Title>
+      </Container>
   )
 }  
