@@ -8,11 +8,13 @@ import { Form } from "./styles";
 import { Filter } from "src/Components/Filter";
 import { FlatList } from "react-native";
 import { useState } from "react";
+import { PlayerCard } from "src/Components/PlayerCard";
+import { ListEmpty } from "src/Components/ListEmpty";
 
 
     export function Players() {
         const [team, setTeam] = useState('Time A');
-        const [players, setPlayers] = useState([]);
+        const [players, setPlayers] = useState(['Thaiur', 'Neymar', 'Messi', 'Cristiano Ronaldo', 'Marcos',  'Pedro', 'Júlia', 'Beatriz']);
         return (
             <Container>
                 <Header showBackButton/>
@@ -38,6 +40,19 @@ import { useState } from "react";
                     />
                 <NumberOfPlayers> {players.length} </NumberOfPlayers>
             </HeaderList>
+
+            <FlatList 
+                data={players}
+                keyExtractor={item => item}
+                renderItem={({ item }) => (
+                    <PlayerCard name={item}/>
+                )}
+                ListEmptyComponent={() => (
+                    <ListEmpty message="Não há pessoas nesse time"/>
+                )}
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={[{ paddingBottom: 150 }]}  
+            />
             </Container>
         )
 }
