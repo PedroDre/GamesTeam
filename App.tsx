@@ -3,8 +3,8 @@ import { ThemeProvider } from "styled-components/native";
 import { Groups } from "@screens/Groups";
 
 import theme from "./src/theme";  
-import { Loading } from "src/Components/Loading";
-import { StatusBar } from "react-native/";
+import { Loading } from "./src/Components/Loading";
+import { StatusBar } from "react-native";
 
 
 export default function App() {
@@ -12,7 +12,7 @@ export default function App() {
   
   return (
     <ThemeProvider theme={theme}>
-      |<StatusBar 
+      <StatusBar 
         barStyle="light-content"
         backgroundColor="transparent"
         translucent
