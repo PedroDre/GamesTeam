@@ -7,6 +7,7 @@ import { GroupCard } from "src/Components/GroupCard";
 
 import { Container } from "./style";
 import { ListEmpty } from "src/Components/ListEmpty";
+import { Button } from "src/Components/Button";
 
 
 export function Groups() {
@@ -25,7 +26,7 @@ export function Groups() {
           <ListEmpty message="Cadastre a primeira Turma"/>
         )}
       />
-           
+       <Button title="Criar nova Turma" />    
       </Container>
   )
 }  

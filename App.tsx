@@ -5,6 +5,8 @@ import { Groups } from "@screens/Groups";
 import theme from "./src/theme";  
 import { Loading } from "./src/Components/Loading";
 import { StatusBar } from "react-native";
+import { NewGroup } from "@screens/NewGroup";
+import { Players } from "@screens/Players";
 
 
 export default function App() {
@@ -17,8 +19,9 @@ export default function App() {
         backgroundColor="transparent"
         translucent
       />
-      { fontsLoaded ? <Groups /> : <Loading  />}
       
+      
+      { fontsLoaded ? <Players /> : <Loading  />}
     </ThemeProvider>
   );
 }
