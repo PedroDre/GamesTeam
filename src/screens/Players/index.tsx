@@ -10,11 +10,12 @@ import { FlatList } from "react-native";
 import { useState } from "react";
 import { PlayerCard } from "src/Components/PlayerCard";
 import { ListEmpty } from "src/Components/ListEmpty";
+import { Button } from "src/Components/Button";
 
 
     export function Players() {
         const [team, setTeam] = useState('Time A');
-        const [players, setPlayers] = useState(['Thaiur', 'Neymar', 'Messi', 'Cristiano Ronaldo', 'Marcos',  'Pedro', 'Júlia', 'Beatriz']);
+        const [players, setPlayers] = useState([]);
         return (
             <Container>
                 <Header showBackButton/>
@@ -51,8 +52,13 @@ import { ListEmpty } from "src/Components/ListEmpty";
                     <ListEmpty message="Não há pessoas nesse time"/>
                 )}
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={[{ paddingBottom: 150 }]}  
+                contentContainerStyle={[{ 
+                    paddingBottom: 150 },
+                    players.length === 0 && { flex: 1 }
+                ]}
             />
+
+            <Button title="Remover turma" type='SECONDARY'/>
             </Container>
         )
 }

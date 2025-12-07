@@ -1,27 +1,38 @@
+import { Platform, StatusBar, View } from "react-native";
 import { Roboto_400Regular, Roboto_700Bold, useFonts } from "@expo-google-fonts/roboto";
 import { ThemeProvider } from "styled-components/native";
-import { Groups } from "@screens/Groups";
+import Constants from "expo-constants";
 
-import theme from "./src/theme";  
+import { Groups } from "@screens/Groups";
 import { Loading } from "./src/Components/Loading";
-import { StatusBar } from "react-native";
 import { NewGroup } from "@screens/NewGroup";
 import { Players } from "@screens/Players";
 
+import theme from "./src/theme";  
 
 export default function App() {
   const [fontsLoaded] = useFonts({ Roboto_400Regular, Roboto_700Bold })
   
+  const containerStyle = {
+    flex: 1,
+    backgroundColor: theme.COLORS.GRAY_600,
+    paddingTop: Platform.OS === 'android' ? Constants.statusBarHeight : 12,
+  }
+
   return (
     <ThemeProvider theme={theme}>
+      <View style={containerStyle}>
       <StatusBar 
         barStyle="light-content"
         backgroundColor="transparent"
         translucent
       />
-      
-      
-      { fontsLoaded ? <Players /> : <Loading  />}
+        
+      { fontsLoaded ? <Groups /> : <Loading  /> }
+      {/* fontsLoaded ? <NewGroup /> : <Loading  /> */ }
+      {/* fontsLoaded ? <Players /> : <Loading  /> */ }
+
+      </View>
     </ThemeProvider>
   );
 }
