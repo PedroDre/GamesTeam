@@ -12,4 +12,22 @@ export const Form = styled.View`
     background-color: ${({ theme }) => theme.COLORS.GRAY_700};
 
     flex-direction: row;
+    justify-content: center;
+
+    border-radius: 7px;
+`
+
+export const HeaderList = styled.View`
+    widht: 100%;
+
+    flex-direction: row;
+    alingn-items: center;
+
+    margin-top: 32px;
+`
+
+export const NumberOfPlayers = styled.Text`
+    color: ${({ theme }) => theme.COLORS.GRAY_200};
+    font-family: ${({ theme }) => theme.FONT_FAMILY.REGULAR};
+    font-size: ${({ theme }) => theme.FONT_SIZE.SM}px;
 `
